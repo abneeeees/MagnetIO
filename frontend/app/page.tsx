@@ -262,24 +262,13 @@ export default function HomePage() {
     if (!stage) return;
 
     let frame = 0;
-    let hidden = false;
-
     const update = () => {
       frame = 0;
-      const fadeDistance = Math.max(1, window.innerHeight * 0.8);
+      const fadeDistance = Math.max(1, window.innerHeight * 0.9);
       const scrollY = Math.max(0, window.scrollY);
       const progress = Math.min(scrollY / fadeDistance, 1);
-      const nextHidden = progress >= 1;
-
-      if (nextHidden !== hidden) {
-        hidden = nextHidden;
-        stage.dataset.heroHidden = String(hidden);
-      }
-
-      if (hidden) return;
 
       stage.style.setProperty("--hero-progress", progress.toFixed(3));
-      stage.style.setProperty("--hero-offset", `${(scrollY * 0.42).toFixed(1)}px`);
     };
 
     const requestUpdate = () => {
@@ -463,18 +452,19 @@ export default function HomePage() {
       ) : (
         // Main body
         <main
-          className="group/stage min-h-100svh relative isolate overflow-x-hidden overflow-y-visible bg-[#121212] pb-28 [--hero-offset:0px] [--hero-progress:0] max-[720px]:pb-26"
+          className="group/stage min-h-100svh relative isolate overflow-x-hidden overflow-y-visible bg-[#121212] pb-28 [--hero-progress:0] max-[720px]:pb-26"
           ref={homeStageRef}
         >
           {/* background image */}
           <div
-            className="absolute top-0 left-0 z-[-3] h-svh w-full scale-[1.008] transform-[translate3d(0,var(--hero-offset),0)_scale(1.008)] bg-[#121212] mask-[linear-gradient(to_bottom,rgba(0,0,0,1)_0%,rgba(0,0,0,0.95)_45%,rgba(0,0,0,0.55)_72%,rgba(0,0,0,0.15)_88%,transparent_100%)] bg-cover bg-position-[center_30%] bg-no-repeat opacity-[calc(1-var(--hero-progress))] will-change-[transform,opacity] [-webkit-mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_0%,rgba(0,0,0,0.95)_45%,rgba(0,0,0,0.55)_72%,rgba(0,0,0,0.15)_88%,transparent_100%)] group-data-[hero-hidden=true]/stage:hidden motion-reduce:transform-none max-[720px]:h-[70svh] max-[720px]:bg-position-[center_24%]"
+            className="pointer-events-none fixed inset-x-0 top-0 z-[-3] h-svh w-full scale-[1.008] bg-[#121212] bg-cover bg-position-[center_30%] bg-no-repeat opacity-[calc(0.96-0.18*var(--hero-progress))] blur-[calc(12px*var(--hero-progress))] brightness-[calc(1-0.1*var(--hero-progress))] saturate-[calc(1.02+0.18*var(--hero-progress))] will-change-[opacity,filter] motion-reduce:transform-none motion-reduce:blur-none max-[720px]:h-[70svh] max-[720px]:bg-position-[center_24%]"
             style={{ backgroundImage: `url("${featured.background || featured.poster || ""}")` }}
             role="img"
             aria-label={`${featured.name} backdrop`}
           />
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-[-2] h-svh transform-[translate3d(0,var(--hero-offset),0)] bg-[linear-gradient(90deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.28)_38%,transparent_72%),linear-gradient(180deg,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.18)_28%,transparent_60%)] opacity-[calc(1-var(--hero-progress))] will-change-[transform,opacity] group-data-[hero-hidden=true]/stage:hidden motion-reduce:transform-none max-[720px]:h-[73svh]" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-[-1] h-svh transform-[translate3d(0,var(--hero-offset),0)] bg-[linear-gradient(180deg,transparent_30%,rgba(18,18,18,0.08)_45%,rgba(18,18,18,0.35)_60%,rgba(18,18,18,0.72)_76%,rgba(18,18,18,0.94)_90%,#121212_100%)] opacity-[calc(1-var(--hero-progress))] will-change-[transform,opacity] group-data-[hero-hidden=true]/stage:hidden motion-reduce:transform-none max-[720px]:h-[73svh] max-[720px]:bg-[linear-gradient(180deg,transparent_20%,rgba(18,18,18,0.1)_38%,rgba(18,18,18,0.5)_58%,rgba(18,18,18,0.88)_78%,#121212_100%)]" />
+          <div className="pointer-events-none fixed inset-x-0 top-0 z-[-2] h-svh bg-[linear-gradient(90deg,rgba(18,18,18,0.38)_0%,rgba(18,18,18,0.14)_40%,transparent_72%),linear-gradient(180deg,rgba(18,18,18,0.18)_0%,rgba(18,18,18,0.06)_30%,transparent_58%)] opacity-[calc(1-0.3*var(--hero-progress))] will-change-[opacity] max-[720px]:h-[73svh]" />
+          <div className="pointer-events-none fixed inset-x-0 top-0 z-[-1] h-svh bg-[radial-gradient(ellipse_at_50%_18%,rgba(255,255,255,0.14),transparent_52%),radial-gradient(ellipse_at_78%_8%,rgba(251,44,54,0.1),transparent_42%)] opacity-[calc(0.45*var(--hero-progress))] mix-blend-screen will-change-[opacity] max-[720px]:h-[73svh]" />
+          <div className="pointer-events-none fixed inset-x-0 top-0 z-[-1] h-svh bg-[rgba(18,18,18,0.14)] backdrop-blur-[calc(2px*var(--hero-progress))] backdrop-saturate-[calc(1+0.35*var(--hero-progress))] will-change-[backdrop-filter] [-webkit-backdrop-filter:blur(calc(2px*var(--hero-progress)))_saturate(calc(1+0.35*var(--hero-progress)))] max-[720px]:h-[73svh]" />
 
           {/* Date, Title and Genre */}
           <section
