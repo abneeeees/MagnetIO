@@ -31,31 +31,30 @@ export function AuthModal({ onClose }: AuthModalProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (loading) return;
+
     setError(null);
     setSuccessMsg(null);
     setLoading(true);
 
     try {
-      if (mode === "signin") {
-        const { error } = await signInWithEmail(email, password);
-        if (error) {
-          setError(error.message);
-        } else {
-          onClose();
-        }
-      } else {
-        const { error } = await signUpWithEmail(email, password, name);
-        if (error) {
-          setError(error.message);
-        } else {
-          setSuccessMsg(
-            "Account created! If email confirmation is enabled, please check your inbox.",
-          );
-          setTimeout(() => {
-            onClose();
-          }, 2000);
-        }
+      const result =
+        mode === "signin"
+          ? await signInWithEmail(email.trim(), password)
+          : await signUpWithEmail(email.trim(), password, name.trim());
+
+      if (result.error) {
+        setError(result.error.message);
+        return;
       }
+
+      if (mode === "signin") {
+        onClose();
+        return;
+      }
+
+      setTimeout(onClose, 2000);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Authentication failed");
     } finally {
