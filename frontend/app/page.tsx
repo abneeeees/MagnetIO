@@ -24,7 +24,7 @@ import { VideoPlayerModal } from "@/components/VideoPlayerModal";
 import { DirectStreamModal } from "@/components/DirectStreamModal";
 import { AuthModal } from "@/components/AuthModal";
 import { useEscapeKey, useTabChange } from "@/hooks/KeyBoardControls";
-import { Bookmark, Clock, Film, History, Loader2, Play, Sparkles, X } from "lucide-react";
+import { Bookmark, Clock, Film, History, Loader2, Play, Sparkles } from "lucide-react";
 
 function mapWatchlistItems(list: WatchlistItem[]): MediaItem[] {
   return list.map((item) => ({
