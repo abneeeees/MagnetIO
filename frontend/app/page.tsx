@@ -83,7 +83,6 @@ export default function HomePage() {
   const handleTabChange = (tab: NavTab) => {
     setSelectedItem(null);
     setActiveTab(tab);
-    setSearchQuery("");
   };
 
   const handleSearch = (query: string) => {

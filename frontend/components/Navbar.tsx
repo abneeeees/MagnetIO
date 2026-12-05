@@ -32,6 +32,23 @@ export function Navbar({
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const accountWrapRef = useRef<HTMLDivElement>(null);
+  const onSearchRef = useRef(onSearch);
+  const onTabChangeRef = useRef(onTabChange);
+  const activeTabRef = useRef(activeTab);
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastSentQueryRef = useRef("");
+
+  useEffect(() => {
+    onSearchRef.current = onSearch;
+  }, [onSearch]);
+
+  useEffect(() => {
+    onTabChangeRef.current = onTabChange;
+  }, [onTabChange]);
+
+  useEffect(() => {
+    activeTabRef.current = activeTab;
+  }, [activeTab]);
 
   useEffect(() => {
     if (!userDropdownOpen) return;
@@ -44,10 +61,37 @@ export function Navbar({
     return () => document.removeEventListener("mousedown", handlePointerDown);
   }, [userDropdownOpen]);
 
+  useEffect(() => {
+    const trimmed = searchInput.trim();
+
+    if (trimmed === lastSentQueryRef.current) return;
+
+    if (trimmed === "") {
+      if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+      lastSentQueryRef.current = "";
+      onSearchRef.current("");
+      return;
+    }
+
+    if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    debounceTimerRef.current = setTimeout(() => {
+      lastSentQueryRef.current = trimmed;
+      onTabChangeRef.current(activeTabRef.current === "series" ? "series" : "movie");
+      onSearchRef.current(trimmed);
+    }, 350);
+
+    return () => {
+      if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    };
+  }, [searchInput]);
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    const trimmed = searchInput.trim();
+    lastSentQueryRef.current = trimmed;
     onTabChange(activeTab === "series" ? "series" : "movie");
-    onSearch(searchInput.trim());
+    onSearch(trimmed);
   };
 
   useSearchBar((key) => {
@@ -60,7 +104,9 @@ export function Navbar({
   });
 
   const clearSearch = () => {
+    if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
     setSearchInput("");
+    lastSentQueryRef.current = "";
     onSearch("");
   };
 
@@ -107,6 +153,9 @@ export function Navbar({
             className="search-input focus-visible: w-full min-w-0 border-0 bg-transparent p-0 font-[inherit] text-[clamp(11px,0.95vw,18px)] font-normal text-white ring-0 outline-none placeholder:text-(--text-subtle) placeholder:opacity-100 focus-visible:ring-0 focus-visible:outline-none max-[720px]:text-xs [&::-webkit-search-cancel-button]:hidden"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") event.preventDefault();
+            }}
             placeholder="Press Ctrl + k, ⌘ + k, or / to search"
             aria-label="Search movies and series"
             type="search"
