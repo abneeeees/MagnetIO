@@ -8,9 +8,12 @@
 
 <p align="center">MagnetIO is a lightweight, peer-to-peer web media streaming platform for movies and TV series. It resolves torrent streams via Torrentio and streams video directly to the browser.</p>
 
-<p align="center">
+<!-- <p align="center">
   <img src="assets/magnetio.png" alt="MagnetIO logo" width="741" />
-</p>
+</p> -->
+
+<img width="960" height="588" alt="image" src="https://github.com/user-attachments/assets/244f55c6-7077-4d10-b05b-2a632dca4352" />
+
 
 ---
 
