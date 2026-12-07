@@ -14,7 +14,6 @@
 
 <img width="960" height="588" alt="image" src="https://github.com/user-attachments/assets/244f55c6-7077-4d10-b05b-2a632dca4352" />
 
-
 ---
 
 ## Project Structure
@@ -101,3 +100,4 @@ sudo docker compose down
 ## Disclaimer
 
 This project is created for educational and self-hosting purposes. Users are responsible for complying with applicable laws regarding content accessed via BitTorrent.
+For legal information, copyright concerns, and usage limitations, please read our [Disclaimer](/disclaimer.md). MagnetIO does not endorse or encourage copyright infringement.
